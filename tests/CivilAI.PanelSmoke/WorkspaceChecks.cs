@@ -10,6 +10,7 @@ internal static class WorkspaceChecks
     {
         var path = Path.Combine(Path.GetTempPath(), "CivilAI-ui-" + Guid.NewGuid().ToString("N"));
         var store = new WorkspaceStore(path);
+        store.SaveSettings(new WorkspaceSettings { Provider = "Offline" });
         var snapshot = new DrawingSnapshot("Test.dwg", Array.Empty<DrawingItem>(), 0, 0, Array.Empty<string>());
         var toolCalls = 0;
         var launched = new List<DrawingTask>();

@@ -207,7 +207,7 @@ internal sealed class WorkspaceControl : UserControl, IDisposable
             if ((string?)providers.SelectedItem == "DeepSeek") model.Text = JsonAiProvider.DeepSeekDefaultModel;
         };
         model.Text = settings.Model; endpoint.Text = settings.LocalEndpoint;
-        Field("Provider (Offline by default)", providers); Field("Model identifier (from your provider)", model);
+        Field("Provider", providers); Field("Model identifier (from your provider)", model);
         Field("Base URL for Local provider only (HTTPS or loopback HTTP)", endpoint);
         Field("API key — session only, never saved to disk or logs", key);
         var font = new TextBox { Text = FontSize.ToString(System.Globalization.CultureInfo.InvariantCulture), Margin = new Thickness(4) };
