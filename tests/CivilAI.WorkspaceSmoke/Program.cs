@@ -11,7 +11,7 @@ var root = Path.Combine(Path.GetTempPath(), "CivilAI-smoke-" + Guid.NewGuid().To
 try
 {
     var store = new WorkspaceStore(root);
-    Check(store.LoadSettings().Provider == "Offline", "Offline default");
+    Check(store.LoadSettings().Provider == "Groq", "Groq default");
     var markdown = "# Landscape reviewer\n\n```powershell\nRemove-Item anything\n```\nExplain available surface properties.";
     var agent = store.SaveAgent(null, markdown);
     Check(store.LoadAgents().Single().Markdown == markdown, "Markdown round trip remains inert text");
