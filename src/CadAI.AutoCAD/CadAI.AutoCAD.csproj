@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <PlatformTarget>x64</PlatformTarget>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>CadAI.AutoCAD</AssemblyName>
+    <Version>0.4.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoCAD.NET" Version="[25.1.0]" IncludeAssets="compile" PrivateAssets="all" />
+    <Compile Include="../CivilAI/Workspace/*.cs" Link="Workspace/%(Filename)%(Extension)" />
+    <Compile Include="../CivilAI/AgentBridge.cs" Link="AgentBridge.cs" />
+    <Compile Include="../CivilAI/InspectorPanel.cs" Link="InspectorPanel.cs" />
+    <Compile Include="../CivilAI/DrawingSnapshot.cs" Link="DrawingSnapshot.cs" />
+    <Compile Include="../CivilAI/SurfaceSummary.cs" Link="SurfaceSummary.cs" />
+  </ItemGroup>
+</Project>

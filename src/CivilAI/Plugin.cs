@@ -11,6 +11,9 @@ namespace CivilAI;
 
 public sealed partial class Plugin : IExtensionApplication
 {
+    private const string AgentHostName = "Civil 3D 2026";
+    private static string? GetAgentEntityName(Autodesk.AutoCAD.DatabaseServices.DBObject entity) =>
+        (entity as Autodesk.Civil.DatabaseServices.Entity)?.Name;
     private static PaletteSet? palette;
     private static InspectorPanel? panel;
     private static WorkspaceControl? workspace;

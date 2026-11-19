@@ -17,6 +17,14 @@ jobs:
         run: dotnet restore src/CivilAI/CivilAI.csproj --source https://api.nuget.org/v3/index.json
       - name: Build .NET 8 Windows plugin
         run: dotnet build src/CivilAI/CivilAI.csproj --configuration Release --no-restore
+      - name: Build standalone AutoCAD adapter
+        run: dotnet build src/CadAI.AutoCAD/CadAI.AutoCAD.csproj --configuration Release
+      - name: Upload standalone AutoCAD plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: CadAI-AutoCAD-2026-${{ github.sha }}
+          path: src/CadAI.AutoCAD/bin/Release/net8.0-windows/CadAI.AutoCAD.dll
+          if-no-files-found: error
       - name: Validate surface statistics
         run: dotnet run --project tests/CivilAI.SurfaceSmoke/CivilAI.SurfaceSmoke.csproj --configuration Release
       - name: Validate reference-property guards and failure isolation

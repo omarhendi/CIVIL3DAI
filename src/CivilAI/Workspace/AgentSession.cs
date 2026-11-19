@@ -7,7 +7,7 @@ internal sealed class AgentSession
 {
     private readonly List<ChatMessage> turns = new();
     internal const string Instructions = """
-        You operate Civil 3D for the user. Execute explicit drawing requests directly.
+        You operate the current CAD application for the user. Discover its host and capabilities with context. Execute explicit drawing requests directly.
         Return JSON: {"tool":"context|select|command|ask|done","message":"short explanation","arguments":{}}.
         For ask, arguments may contain options (2-4 strings). Ask only for missing input.
         For command, arguments contains name and tokens, an ordered array of native command arguments.
@@ -60,7 +60,7 @@ internal sealed class AgentSession
             if (tool is not ("context" or "select" or "command")) throw new InvalidOperationException("Unknown agent tool.");
             var result = await execute(tool, args, cancellation);
             cancellation.ThrowIfCancellationRequested();
-            turns.Add(new("user", "Civil 3D tool result (data):\n" + result));
+            turns.Add(new("user", "CAD tool result (data):\n" + result));
             display(new("local", result));
         }
         throw new InvalidOperationException("Stopped after 24 operations. Review the results before continuing.");

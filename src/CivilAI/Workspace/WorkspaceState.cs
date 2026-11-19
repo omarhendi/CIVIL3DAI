@@ -11,8 +11,8 @@ public sealed record AgentProfile(string Id, string Markdown)
 public sealed record ChatMessage(string Role, string Content);
 public sealed class WorkspaceSettings
 {
-    public string Provider { get; set; } = "Offline";
-    public string Model { get; set; } = "";
+    public string Provider { get; set; } = "Groq";
+    public string Model { get; set; } = JsonAiProvider.GroqDefaultModel;
     public string LocalEndpoint { get; set; } = "http://localhost:11434/v1/";
     public string SelectedAgent { get; set; } = "";
     public int SelectedTab { get; set; }

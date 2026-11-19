@@ -46,7 +46,7 @@ internal sealed class WorkspaceControl : UserControl, IDisposable
     private bool busy;
     private bool disposed;
 
-    public WorkspaceControl(InspectorPanel inspector, Func<Task<DrawingSnapshot?>> capture, WorkspaceStore? storage = null, IAiProvider? aiProvider = null, Action<DrawingTask, double?>? launchDrawingTask = null, Func<string, System.Text.Json.JsonElement, CancellationToken, Task<string>>? agentTool = null)
+    public WorkspaceControl(InspectorPanel inspector, Func<Task<DrawingSnapshot?>> capture, WorkspaceStore? storage = null, IAiProvider? aiProvider = null, Action<DrawingTask, double?>? launchDrawingTask = null, Func<string, System.Text.Json.JsonElement, CancellationToken, Task<string>>? agentTool = null, string hostLabel = "Civil 3D 2026")
     {
         this.agentTool = agentTool;
         this.inspector = inspector;
@@ -75,8 +75,8 @@ internal sealed class WorkspaceControl : UserControl, IDisposable
         cancel.Visibility = Visibility.Collapsed;
         var root = new DockPanel();
         var header = new StackPanel { Margin = new Thickness(10, 8, 10, 0) };
-        header.Children.Add(new TextBlock { Text = "CIVIL AI  /  0.3", FontSize = 21, FontWeight = FontWeights.SemiBold, Foreground = Brush("#70D8D0") });
-        header.Children.Add(new TextBlock { Text = "Agent workspace · Drawing tasks", Margin = new Thickness(0, 3, 0, 6) });
+        header.Children.Add(new TextBlock { Text = "CAD AI", FontSize = 21, FontWeight = FontWeights.SemiBold, Foreground = Brush("#70D8D0") });
+        header.Children.Add(new TextBlock { Text = hostLabel + " · Drawing agent", Margin = new Thickness(0, 3, 0, 6) });
         DockPanel.SetDock(header, Dock.Top); root.Children.Add(header);
         DockPanel.SetDock(state, Dock.Bottom); root.Children.Add(state);
         root.Children.Add(tabs); Content = root;

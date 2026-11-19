@@ -32,7 +32,7 @@ public sealed partial class Plugin
         var document = Application.DocumentManager.MdiActiveDocument
             ?? throw new InvalidOperationException("Open a drawing first.");
         if (!document.Editor.IsQuiescent)
-            throw new InvalidOperationException("Finish the active Civil 3D command first.");
+            throw new InvalidOperationException("Finish the active CAD command first.");
         string result = "";
         await Application.DocumentManager.ExecuteInCommandContextAsync(async _ =>
         {
@@ -64,9 +64,9 @@ public sealed partial class Plugin
                         var entity = read.GetObject(id, OpenMode.ForRead);
                                                 return new { handle = id.Handle.ToString(), type = entity.GetType().FullName,
                             layer = (entity as Entity)?.Layer,
-                            name = (entity as Autodesk.Civil.DatabaseServices.Entity)?.Name };
+                            name = GetAgentEntityName(entity) };
                     }).ToArray();
-                    result = JsonSerializer.Serialize(new { units = db.Insunits.ToString(), selected = objects,
+                    result = JsonSerializer.Serialize(new { host = AgentHostName, units = db.Insunits.ToString(), selected = objects,
                         selectedCount = ids.Length, commands = AgentCommands.Order().ToArray(), civilCommands = NativeAgentCommands.Keys.Order().ToArray() });
                     return;
                 }
